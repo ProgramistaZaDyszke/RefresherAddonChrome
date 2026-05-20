@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Domain Refresh Rules</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup-shell">
+      <header class="header">
+        <div>
+          <h1>Refresh rules</h1>
+          <p id="ruleCount" class="count">No rules</p>
+        </div>
+      </header>
+
+      <section class="form-section" aria-labelledby="formTitle">
+        <h2 id="formTitle">New rule</h2>
+        <form id="ruleForm" novalidate>
+          <label class="field">
+            <span>Domain or URL</span>
+            <input
+              id="domainInput"
+              name="domain"
+              type="text"
+              placeholder="https://google.com/"
+              autocomplete="off"
+              required
+            >
+          </label>
+
+          <div class="time-grid">
+            <label class="field">
+              <span>Refresh every</span>
+              <input
+                id="intervalInput"
+                name="interval"
+                type="number"
+                min="1"
+                step="1"
+                value="5"
+                required
+              >
+            </label>
+
+            <label class="field">
+              <span>Unit</span>
+              <select id="unitInput" name="unit">
+                <option value="minutes">Minutes</option>
+                <option value="seconds">Seconds</option>
+                <option value="hours">Hours</option>
+              </select>
+            </label>
+          </div>
+
+          <p id="formError" class="error" role="alert" aria-live="polite"></p>
+
+          <div class="form-actions">
+            <button id="submitButton" class="button primary" type="submit">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"></path>
+              </svg>
+              <span>Add rule</span>
+            </button>
+            <button id="cancelButton" class="button quiet" type="button" hidden>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18"></path>
+              </svg>
+              <span>Cancel</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <section class="rules-section" aria-labelledby="rulesTitle">
+        <div class="section-heading">
+          <h2 id="rulesTitle">Saved domains</h2>
+          <span id="nextRefresh" class="next-refresh"></span>
+        </div>
+        <ul id="rulesList" class="rules-list"></ul>
+        <p id="emptyState" class="empty-state">No saved domains yet.</p>
+      </section>
+    </main>
+
+    <template id="ruleTemplate">
+      <li class="rule-row">
+        <div class="rule-copy">
+          <div class="rule-title">
+            <span class="status-dot" role="img" aria-label="Rule status"></span>
+            <strong class="rule-domain"></strong>
+          </div>
+          <span class="rule-meta"></span>
+        </div>
+        <div class="rule-actions">
+          <button class="icon-button" type="button" data-action="toggle-pause" title="Pause rule" aria-label="Pause rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M8 6v12M16 6v12"></path>
+            </svg>
+          </button>
+          <button class="icon-button" type="button" data-action="edit" title="Edit rule" aria-label="Edit rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 20h4l10.5-10.5a2.8 2.8 0 0 0-4-4L4 16v4Z"></path>
+              <path d="M13.5 6.5l4 4"></path>
+            </svg>
+          </button>
+          <button class="icon-button danger" type="button" data-action="remove" title="Remove rule" aria-label="Remove rule">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 7h14"></path>
+              <path d="M10 11v6M14 11v6"></path>
+              <path d="M8 7l1-3h6l1 3"></path>
+              <path d="M7 7l1 13h8l1-13"></path>
+            </svg>
+          </button>
+        </div>
+      </li>
+    </template>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

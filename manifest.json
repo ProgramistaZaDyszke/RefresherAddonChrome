@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Domain Refresh Rules",
+  "description": "Refresh tabs on a saved schedule by website domain.",
+  "version": "1.0.0",
+  "permissions": ["alarms", "storage", "tabs"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Domain Refresh Rules"
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}
